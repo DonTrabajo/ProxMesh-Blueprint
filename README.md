@@ -1,34 +1,42 @@
 # Prox Mesh Blueprint (Public-Safe)
 
-This repository is a public-safe blueprint of the multi-agent lab. It focuses on architecture and a minimal demo that runs without any private KB or internal infrastructure.
+This is a **public-safe blueprint**, not a production system. It documents a
+local-first multi-agent lab at a high level and ships a minimal demo that runs
+without any private KBs or internal infrastructure.
 
-What is included:
-- Architecture and data flow documentation
-- A local mock KB and demo mode for kb_ask/kb_query
-- A minimal demo command you can run locally
+What is intentionally excluded (OPSEC):
+- logs, state files, and internal hostnames
+- absolute host paths and internal filesystem layouts
+- non-sample IPs and target references
+- credentials, tokens, or secrets
 
-What is excluded:
-- Logs, state files, internal hostnames, absolute paths, and non-sample IPs
-- Private KB bindings and internal automation endpoints
+Quickstart (Windows, PowerShell):
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m tools.demo --question "What is this project?"
+```
 
-Quickstart:
+Quickstart (macOS/Linux, bash):
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m tools.demo --question "What is this project?"
+```
 
-  python -m tools.demo --question "What is this project?"
+Demo command:
+```bash
+python -m tools.demo --question "What is this project?"
+```
 
-ASCII architecture overview:
+Repo structure:
+- `docs/` public-safe architecture and security notes
+- `tools/` demo tooling
+- `examples/mock_kb/` mock KB dataset
+- `scripts/` preflight and OPSEC scanning
 
-  [User]
-     |
-     v
-  tools.demo
-     |
-     v
-  tools.kb_ask (demo)
-     |
-     v
-  tools.kb_query ----> examples/mock_kb/index.json
-     |
-     v
-  Output
-
-See docs/ARCHITECTURE.md for details.
+Docs:
+- `docs/ARCHITECTURE.md`
+- `docs/SECURITY.md`

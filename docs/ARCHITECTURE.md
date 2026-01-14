@@ -1,22 +1,24 @@
 # Architecture
 
-This blueprint provides a public-safe view of a local-first, multi-agent research mesh.
+This blueprint is a public-safe, minimal slice of a local-first multi-agent lab.
+It focuses on a reproducible demo and documents how the pieces connect without
+exposing any internal infrastructure.
 
 Components:
-- tools.demo: entrypoint for a minimal demo
-- tools.kb_ask: demo-mode query wrapper (no private KB)
-- tools.kb_query: reads a local mock dataset
-- nextgen-mesh/ProxOffensive-LocalMesh: reference skeleton for orchestration
+- `tools/demo.py`: demo entrypoint
+- `tools/kb_ask.py`: demo-only wrapper for KB queries
+- `tools/kb_query.py`: reads a local mock dataset
+- `examples/mock_kb/index.json`: mock KB content
 
 Data flow:
-1) User asks a question via tools.demo
-2) tools.kb_ask runs in demo mode
-3) tools.kb_query loads examples/mock_kb/index.json
-4) A small response is returned
+1) User runs the demo command
+2) `tools.kb_ask` routes to demo mode
+3) `tools.kb_query` loads the mock dataset
+4) A short response is printed
 
 Repository layout:
-- README.md: overview and quickstart
-- docs/: public-safe documentation
-- tools/: demo tooling
-- examples/mock_kb/: mock dataset
-- nextgen-mesh/: orchestration skeleton
+- `README.md`: overview and quickstart
+- `docs/`: public-safe documentation
+- `tools/`: demo tooling
+- `examples/mock_kb/`: mock dataset
+- `scripts/`: preflight and OPSEC scanning
