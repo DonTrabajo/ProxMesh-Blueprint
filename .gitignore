@@ -1,0 +1,9 @@
+# Repo hygiene
+logs/
+state/
+*.jsonl
+*.log
+__pycache__/
+venv/
+.venv/
+.DS_Store

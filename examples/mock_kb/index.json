@@ -1,0 +1,5 @@
+{"entries": [
+  {"id": "intro", "question": "What is this project?", "answer": "A public-safe blueprint of a local-first multi-agent lab with a demo KB.", "tags": ["overview", "blueprint"]},
+  {"id": "demo", "question": "How do I run the demo?", "answer": "Run: python -m tools.demo --question \"What is this project?\"", "tags": ["demo", "quickstart"]},
+  {"id": "opsec", "question": "What is excluded?", "answer": "Logs, state files, internal hostnames, absolute paths, and private KB bindings are excluded.", "tags": ["opsec", "security"]}
+]}
